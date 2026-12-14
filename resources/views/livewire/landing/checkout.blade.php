@@ -267,32 +267,32 @@
                                 @elseif($drop_off_point == "door")
                                 <div class="col-md-4">
                                     <div class="mb-2">
-                                        <input type="text" class="form-control" placeholder="Street" name="street" wire:model.live.blur="street">
+                                        <input type="text" class="form-control @error('street') is-invalid @enderror" placeholder="Street" name="street" wire:model.live.blur="street">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="mb-2">
-                                        <input type="text" class="form-control" placeholder="Local Area" name="local_area" wire:model.live.blur="local_area">
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control @error('local_area') is-invalid @enderror" placeholder="Local Area" name="local_area" wire:model.live.blur="local_area">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="mb-2">
-                                        <input type="text" class="form-control" placeholder="Suburb" name="suburb" wire:model.live.blur="suburb">
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control @error('suburb') is-invalid @enderror" placeholder="Suburb" name="suburb" wire:model.live.blur="suburb">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="mb-2">
-                                        <input type="text" class="form-control" placeholder="City" name="city" wire:model.live.blur="city">
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control @error('city') is-invalid @enderror" placeholder="City" name="city" wire:model.live.blur="city">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="mb-2">
-                                        <input type="text" class="form-control" placeholder="Postal Code" name="postal_code" wire:model.live.blur="postal_code">
+                                    <div class="mb-3">
+                                        <input type="text" class="form-control @error('postal_code') is-invalid @enderror" placeholder="Postal Code" name="postal_code" wire:model.live.blur="postal_code">
                                     </div>
                                 </div>
                                 <div class="col-md-4">
-                                    <div class="mb-2">
-                                        <select class="form-control" name="province" wire:model.live.blur="province">
+                                    <div class="mb-3">
+                                        <select class="form-control @error('province') is-invalid @enderror" name="province" wire:model.live.blur="province">
                                             <option value="">Select Province</option>
                                             @foreach($provinces AS $k => $pr)
                                             <option value="{{ $k }}">{{ $pr }}</option>
@@ -301,8 +301,8 @@
                                     </div>
                                 </div>
                                 <div class="col-md-12">
-                                    <div class="mb-2">
-                                        <select class="form-control" name="type" wire:model.blur="type">
+                                    <div class="mb-3">
+                                        <select class="form-control @error('type') is-invalid @enderror" name="type" wire:model.blur="type">
                                             <option value="">Select Address Type</option>
                                             <option value="residential">Residential</option>
                                             <option value="business">Business</option>
@@ -310,12 +310,12 @@
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="mb-2">
+                                    <div class="mb-3">
                                         <input type="text" class="form-control" placeholder="Longitude" name="longitude" wire:model.defer="longitude">
                                     </div>
                                 </div>
                                 <div class="col-md-6">
-                                    <div class="mb-2">
+                                    <div class="mb-3">
                                         <input type="text" class="form-control" placeholder="Latitude" name="latitude" wire:model.defer="latitude">
                                     </div>
                                 </div>
