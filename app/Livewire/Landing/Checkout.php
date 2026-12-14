@@ -978,7 +978,7 @@ class Checkout extends Component
 
             $min_fee_stn = Setting::where('name', 'min_fee_amount')->first();
             $min_fee_amount = $min_fee_stn->value;
-
+            $total_shipping_price = 0;
             if($ct->shipping_method == "courier"){
                 $total_shipping_price = $ct->shipping_price * $ct->quantity;
 
