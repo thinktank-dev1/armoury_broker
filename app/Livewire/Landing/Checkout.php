@@ -1069,6 +1069,9 @@ class Checkout extends Component
             */
             $this->cart[] = $arr;
         }
+        if(count($this->cart) == 0){
+            return redirect('cart');
+        }
     }
 
     public $terminal_province, $locality, $sublocality;

@@ -17,7 +17,7 @@
                     @if($maintenance)
                         Bring Application Online
                     @else
-                        Put Application Offline
+                        Take Application Offline
                     @endif
                 </a>
             </div>
