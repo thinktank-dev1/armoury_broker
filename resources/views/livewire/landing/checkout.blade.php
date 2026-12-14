@@ -188,6 +188,9 @@
                                         </div>
                                     @endforeach
                                 </div>
+                                @if(collect($cart)->contains('shipping_method', 'collection_delivery'))
+                                <small><b><i>Please note: Message seller to arrange Collection / Delivery details.</i></b></small> 
+                                @endif
                             </div>
                             @if($show_courier_fields)
                             <div class="row mt-3">

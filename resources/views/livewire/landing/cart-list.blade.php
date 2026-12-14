@@ -79,7 +79,7 @@
                                         </table>
                                     </div>
                                     <div class="mt-2">
-                                      <small><b><i>Buying more than one item from this seller? Message them to combine items into one parcel and save on courier costs.</i></b> <a href="#" wire:click.prevent="showMessageModal({{ $f_item->vendor->id }})"><b>Message Seller</b></a></small> 
+                                      <small><b><i>Buying more than one item from this seller? Message them to combine items into one parcel and save on courier costs.</i></b> <a href="#" class="underline" wire:click.prevent="showMessageModal({{ $f_item->vendor->id }})"><b>Message Seller</b></a></small> 
                                     </div>
                                 </div>
                             </div>

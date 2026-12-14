@@ -22,7 +22,7 @@
                         </li>
                         <li class="nav-item" wire:ignore> 
                             <a class="nav-link" data-bs-toggle="tab" href="#profile" role="tab" aria-selected="false">
-                                <i class="fa fa-user d-md-none"></i>
+                                <i class="icons-User d-md-none"></i>
                                 <span class="d-none d-md-block">My Profile</span>
                             </a> 
                         </li>

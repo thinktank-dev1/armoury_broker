@@ -1114,6 +1114,11 @@ tr.text-no-stock td{
     	font-size: 20px;
         margin-bottom: 15px;
     }
+    .btn-auth{
+    	height: 30px;
+    	padding: 5px 5px;
+    	font-size: 12px;
+    }
 }
 
 select.form-control {
@@ -1126,4 +1131,7 @@ select.form-control {
     background-position: right 12px center;
     background-size: 12px;
     padding-right: 35px;
+}
+.underline{
+	text-decoration: underline;
 }

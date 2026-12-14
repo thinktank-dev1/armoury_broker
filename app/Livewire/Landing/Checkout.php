@@ -837,6 +837,10 @@ class Checkout extends Component
                     }
                 }
                 else{
+                    $ord->shipping_method = $v;
+                    $ord->shipping_price = null;
+                    $ord->save();
+
                     $this->show_courier_fields = false;
                     $this->show_payment_section = true;
                 }
@@ -877,7 +881,7 @@ class Checkout extends Component
             }
             $ord->save();
         }
-        // $this->getCart();
+        $this->getCart();
     }
 
     public function getCart(){
