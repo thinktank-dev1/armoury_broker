@@ -107,15 +107,30 @@
             <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
         </div>
         <div class="offcanvas-body">
-            <div class="mt-5 mb-3 d-grid">
-                <a href="https://www.facebook.com/sharer/sharer.php?u={{ $link }}" target="_blank" class="btn btn-primary" style="background-color: #1877F2; padding: 14px 30px;">Share on Facebook</a>
+            @foreach($shareLinks AS $k => $link_arr)
+                @php
+                if($k == "twitter"){
+                    $k = "X";
+                }
+                @endphp
+                <div class="mt-3 mb-3 d-grid">
+                    <a href="{{ $link_arr }}" target="_blank" class="btn btn-secondary">Share on {{ ucwords($k) }}</a>
+                </div>  
+            @endforeach
+            {{--
+            <div class="mt-3 mb-3 d-grid">
+                <a href="https://www.facebook.com/sharer/sharer.php?u={{ $link }}" target="_blank" class="btn btn-secondary">Share on Facebook</a>
             </div>
-            <div class="mt-5 mb-3 d-grid">
-                <a href="https://twitter.com/share?url={{ $link }}" target="_blank" class="btn btn-primary" style="background-color: #1DA1F2; padding: 14px 30px;">Share on X</a>
+            <div class="mt-3 mb-3 d-grid">
+                <a href="https://twitter.com/share?url={{ $link }}" target="_blank" class="btn btn-secondary">Share on X</a>
             </div>
-            <div class="mt-5 mb-3 d-grid">
-                <a href="https://www.linkedin.com/sharing/share-offsite?mini=true&url={{ $link }}&title=&summary=" target="_blank" class="btn btn-primary" style="background-color: #0077B5; padding: 14px 30px;">Share on LinkedIn</a>
+            <div class="mt-3 mb-3 d-grid">
+                <a href="https://www.linkedin.com/sharing/share-offsite?mini=true&url={{ $link }}&title=&summary=" target="_blank" class="btn btn-secondary">Share on LinkedIn</a>
             </div>
+            <div class="mt-3 mb-3 d-grid">
+                <a href="https://www.linkedin.com/sharing/share-offsite?mini=true&url={{ $link }}&title=&summary=" target="_blank" class="btn btn-secondary">Share on Instagram</a>
+            </div>
+            --}}
         </div>
     </div>
 
@@ -127,6 +142,19 @@
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
+                    @if(Auth::guest())
+                    <div class="mt-3">
+                        <p>Please login or register to proceed.</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 d-grid">
+                            <a href="{{ url('auth/login') }}" class="btn btn-secondary">Login</a>
+                        </div>
+                        <div class="col-md-6 d-grid">
+                            <a href="{{ url('auth/register') }}" class="btn btn-secondary">Register</a>
+                        </div>
+                    </div>
+                    @else
                     <form wire:submit.prevent="saveMessage">
                         @if($errors->any())
                         <div class="row mb-3">
@@ -138,32 +166,6 @@
                         </div>
                         @endif
                         <div class="row">
-                            @if(Auth::guest())
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label">Name</label>
-                                    <input type="text" class="form-control" name="name" wire:model.defer="name">
-                                </div>
-                            </div>
-                            <div class="col-md-6">
-                                <div class="mb-3">
-                                    <label class="form-label">Surname</label>
-                                    <input type="text" class="form-control" name="surname" wire:model.defer="surname">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="mb-3">
-                                    <label class="form-label">Email</label>
-                                    <input type="email" class="form-control" name="email" wire:model.defer="email">
-                                </div>
-                            </div>
-                            <div class="col-md-12">
-                                <div class="mb-3">
-                                    <label class="form-label">Contact Number</label>
-                                    <input type="text" class="form-control" name="contact_number" wire:model.defer="contact_number">
-                                </div>
-                            </div>
-                            @endif
                             <div class="col-md-12">
                                 <div class="mb-3">
                                     <label class="form-label">Message</label>
@@ -172,11 +174,14 @@
                             </div>
                         </div>
                     </form>
+                    @endif
                 </div>
+                @if(!Auth::guest())
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary-outline" data-bs-dismiss="modal">Close</button>
-                    <button type="button" class="btn btn-primary" wire:click.prevent="saveMessage">Save changes</button>
+                    <button type="button" class="btn btn-primary" wire:click.prevent="saveMessage">Send</button>
                 </div>
+                @endif
             </div>
         </div>
     </div>

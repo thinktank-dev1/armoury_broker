@@ -114,7 +114,7 @@
                                         <span class="ms-auto chat-item">
                                             <a href="#" data-bs-toggle="modal" data-bs-target="#terms-modal">
                                                 <h4 class="card-title text-white underline" style="font-size: 14px;">
-                                                    Terms&nbsp;Of&nbsp;Use&nbsp;<i class=" icon-info"></i>
+                                                    Safety Reminder<i class=" icon-info"></i>
                                                 </h4>
                                             </a>
                                         </span>

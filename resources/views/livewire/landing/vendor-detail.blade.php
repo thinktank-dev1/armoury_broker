@@ -17,8 +17,12 @@
                 <div class="col-md-3 text-center">
                     <img src="{{ asset('storage/'.$vendor->avatar) }}" class="img-fluid img-circle">
                 </div>
+                @else
+                <div class="col-md-3 text-center">
+                    <img src="{{ asset('img/no-image.webp') }}" class="img-fluid img-circle">
+                </div>
                 @endif
-                <div class="@if($vendor->avatar) col-md-9 @else col-md-12 @endif">
+                <div class="col-md-9">
                     <div class="row">
                         <div class="col-12 col-md-8 text-center text-md-start mt-3">
                             <h3>{{ ucwords($vendor->name) }}</h3>

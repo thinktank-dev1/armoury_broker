@@ -5,6 +5,7 @@ namespace App\Livewire\Account\Profile;
 use Livewire\Component;
 
 use Illuminate\Auth\Events\Registered;
+use Illuminate\Support\Facades\Password;
 
 use Auth;
 use Hash;
@@ -22,6 +23,19 @@ class ProfileForm extends Component
         $this->email = $usr->email;
 
         $this->show_password = false;
+    }
+
+    public function initResetPassword(){
+        $user = Auth::user();
+        $status = Password::sendResetLink([
+            'email' => $user->email,
+        ]);
+        if ($status === Password::RESET_LINK_SENT) {
+            session()->flash('status', 'A password reset link has been sent to your email address..');
+        } 
+        else {
+            $this->addError('error', $status);
+        }
     }
 
     public function togglePassword(){

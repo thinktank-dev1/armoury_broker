@@ -186,8 +186,32 @@ class Orders extends Component
                 $tr->order_item_id = $id;
                 $tr->save();
             }
+            $this->notify($id);
             return redirect('messages/'.$tr->id);
         }
+    }
+
+    public function notify(){
+        $ord_itm = OrderItem::find($id);
+
+        $comm = new Communication();
+        
+        $from = Auth::user()->vendor->name;
+
+        $body = "You have a new message from ".$from;
+
+        $data = [
+            'to' => $ord_itm->user->email,
+            'name' => $ord_itm->user->vendor->name,
+            'subject' => 'New message',
+            'title' => null,
+            'message_body' => $body,
+            'cta' => true,
+            'cta_text' => 'View Message',
+            'cta_url' => url('messages'),
+            'after_cta_body' => null,
+        ];
+        $comm->sendMail($data);
     }
 
     public function cancelOrder(){

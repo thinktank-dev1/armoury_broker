@@ -1,11 +1,13 @@
 <!DOCTYPE html>
 <html lang="en">
     <head>
-        <meta charset="utf-8">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
-        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <!-- <meta charset="utf-8"> -->
+        <!-- <meta http-equiv="X-UA-Compatible" content="IE=edge"> -->
+        <!-- <meta name="viewport" content="width=device-width, initial-scale=1"> -->
 
-        <title>Armoury Broker</title>
+        {!! \Butschster\Head\Facades\Meta::toHtml() !!}
+
+        <!-- <title>Armoury Broker</title> -->
         <link rel="shortcut icon" type="image/x-icon" href="{{ asset('img/FAVICON.png') }}">
 
         <link rel="apple-touch-icon" href="{{ asset('img/FAVICON.png') }}">

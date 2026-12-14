@@ -21,7 +21,7 @@
                                         <h5 class="mb-3 staggered-animation text-26 text-bold font-weight-light text-white" data-animation="slideInLeft" data-animation-delay="0.5s">SECURE | VERIFIED | RELIABLE</h5>
                                         <p class="staggered-animation text-white text-21" data-animation="slideInLeft" data-animation-delay="1s">The trading platform built specifically<br /> for South Africa’s tactical and<br />outdoor equipment community.</p>
                                         <p class="staggered-animation text-white text-21" data-animation="slideInLeft" data-animation-delay="1s">Ready to <b>LEVEL UP?</b></p>
-                                        <a class="btn btn-fill-out rounded-0 staggered-animation text-uppercase" href="{{ url('auth/login') }}" data-animation="slideInLeft" data-animation-delay="1.5s">Shop Now</a>
+                                        <a class="btn btn-fill-out rounded-0 staggered-animation text-uppercase" href="{{ url('shop') }}" data-animation="slideInLeft" data-animation-delay="1.5s">Shop Now</a>
                                     </div>
                                 </div>
                             </div>
@@ -42,7 +42,7 @@
                                         </ul>
                                         <p class="staggered-animation text-white mt-1 text-21" data-animation="slideInLeft" data-animation-delay="1s">Our escrow system protects every transaction from start to finish.</p>
                                         <p class="staggered-animation text-white mt-1 text-21" data-animation="slideInLeft" data-animation-delay="1s">Ready to <b>LEVEL UP?</b></p>
-                                        <a class="btn btn-fill-out rounded-0 staggered-animation text-uppercase" href="{{ url('auth/login') }}" data-animation="slideInLeft" data-animation-delay="1.5s">Shop Now</a>
+                                        <a class="btn btn-fill-out rounded-0 staggered-animation text-uppercase" href="{{ url('shop') }}" data-animation="slideInLeft" data-animation-delay="1.5s">Shop Now</a>
                                     </div>
                                 </div>
                             </div>

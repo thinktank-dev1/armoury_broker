@@ -56,6 +56,7 @@
                                 </div>
                             </div>
                             <div class="col-md-12">
+                                {{--
                                 <div class="form-group">
                                     <label class="form-label">Password</label>
                                     <div class="col-md-12">
@@ -66,6 +67,10 @@
                                             </a>
                                         </div>
                                     </div>
+                                </div>
+                                --}}
+                                <div class="mb-3">
+                                    <a href="#" class="btn btn-secondary" wire:click.prevent="initResetPassword">Reset Password</a>
                                 </div>
                             </div>
                             <div class="col-md-12 mt-3 text-end">

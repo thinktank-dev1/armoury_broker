@@ -17,6 +17,8 @@ class PudoApi{
 	public $lockers;
 
 	function __construct(){
+		ini_set('memory_limit', '512M');
+		
 		$this->apiURL = env('PUDO_URL');
 		$this->accountKey = env('PUDO_API_KEY');
 		$this->lockers = $this->getAllLockers();

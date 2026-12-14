@@ -5,6 +5,9 @@ namespace App\Livewire\Landing;
 use Livewire\Component;
 use Livewire\Attributes\Layout;
 
+use Butschster\Head\Facades\Meta;
+use Illuminate\Support\Str;
+
 use App\Lib\Communication;
 
 use Auth;
@@ -30,6 +33,10 @@ class ProductDetail extends Component
     public $tag;
     public $min_offer;
 
+    public array $shareLinks = [];
+    public string $shareText = '';
+    public string $productUrl = '';
+
     public function mount($id){
         $this->product = Product::find($id);
         if(!Auth::guest()){
@@ -44,6 +51,23 @@ class ProductDetail extends Component
                 $this->offer_price = $offer;
             }
         }
+
+        $img_url = $this->product->images->first()->image_url;
+        $this->productUrl = url('shop/product/'.$this->product->id);
+        $formattedPrice = 'R' . number_format($this->product->item_price, 2);
+        $this->shareText = "{$this->product->item_name} - {$formattedPrice}";
+        $thumbnailUrl = asset('storage/' . $img_url);
+
+        Meta::setTitle($this->shareText)
+            ->setDescription(Str::limit(strip_tags($this->product->item_description), 150))
+            ->addMeta('og:type', ['content' => 'product'])
+            ->addMeta('og:title', ['content' => $this->shareText])
+            ->addMeta('og:url', ['content' => $this->productUrl])
+            ->addMeta('og:image', ['content' => $thumbnailUrl])
+            ->addMeta('product:price:amount', ['content' => $this->product->item_price])
+            ->addMeta('product:price:currency', ['content' => 'ZAR'])
+            ->addMeta('twitter:card', ['content' => 'summary_large_image'])
+            ->addMeta('twitter:image', ['content' => $thumbnailUrl]);
 
         $qty = $this->product->quantity;
         $this->qty = $qty;
@@ -109,6 +133,10 @@ class ProductDetail extends Component
     }
 
     public function contactBuyer(){
+        if(Auth::guest()){
+            $this->dispatch('show-login-alert');
+            return;
+        }
         $tr = MessageThread::where('user_1', Auth::user()->id)->where('user_2', $this->product->user->id)->where('product_id', $this->product->id)->first();
         if(!$tr){
             $tr = new MessageThread();

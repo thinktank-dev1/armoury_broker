@@ -57,6 +57,7 @@ class Checkout extends Component
     public $pudo_terminal;
     public $card_fee;
 
+
     public function mount($id, $order_id = null){
         if(!Auth::user()->vendor_id){
             return redirect('my-armoury/edit')->with('error', 'Please fill in this form before you can proceed!');
@@ -97,7 +98,7 @@ class Checkout extends Component
             'NC' => 'Northern Cape',
             'WC' => 'Western Cape'
         ];
-        $this->drop_off_point = 'door';
+        // $this->drop_off_point = 'door';
         
         $this->updatePaymentMethodDisplay();
     }
@@ -107,7 +108,6 @@ class Checkout extends Component
             $api = new PudoApi();
             $res = $api->getAllLockers();
             if($res){
-                // dd($res);
                 return collect($res);
             }
         }
@@ -164,7 +164,13 @@ class Checkout extends Component
             $rules["longitude"] = "required";
             $rules["latitude"] = "required";
         }
-        $this->validate($rules);
+        try{
+            $valid = $this->validate($rules);
+        }
+        catch (\Illuminate\Validation\ValidationException $e) {
+            $this->dispatch('show-validation-errors', errors: $e->validator->errors()->first());
+            throw $e;
+        }
 
         foreach($this->cart AS $ct){
             if(!$ct['shipping_method']){
@@ -791,6 +797,50 @@ class Checkout extends Component
                 $del = DeliverOption::where('product_id', $ord->product_id)->where('type', $v)->first();
                 //$ord->shipping_price = $del->price;
 
+                if($v == "courier"){
+                    $this->show_courier_fields = true;
+                    $ord->shipping_method = "courier";
+                    $ord->save();
+                    if($ord->order_delivery_address_id){
+                        $add = OrderDeliveryAddress::find($ord->order_delivery_address_id);
+                        if($add){
+                            $this->show_payment_section = true;
+                            if($add->terminal_id){
+                                $this->drop_off_point = "locker";
+                                $lockers = $this->updatedDropOffPoint();
+                                $lk = $lockers->where('code', $add->terminal_id)->first();
+                                
+                                $this->terminal_province = $lk["detailed_address"]["province"];
+                                $this->locality = $lk['detailed_address']['locality'];
+                                $this->sublocality = $lk['detailed_address']['sublocality'];
+                                $this->terminal_id = $add->terminal_id;
+                            }
+                            else{
+                                $this->drop_off_point = "door";
+                                $this->street = $add->street;
+                                $this->local_area = $add->local_area;
+                                $this->suburb = $add->suburb;
+                                $this->city = $add->city;
+                                $this->postal_code = $add->postal_code;
+                                $this->province = $add->province;
+                                $this->type = $add->type;
+                                $this->longitude = $add->longitude;
+                                $this->latitude = $add->latitude;
+                            }
+                        }
+                        else{
+                            $this->show_payment_section = false;
+                        }
+                    }
+                    else{
+                        $this->show_payment_section = false;
+                    }
+                }
+                else{
+                    $this->show_courier_fields = false;
+                    $this->show_payment_section = true;
+                }
+
                 if($v != "dealer_stock"){
                     $ord->dealer_option = null;
                     $ord->ab_dealer_id = null;
@@ -827,7 +877,7 @@ class Checkout extends Component
             }
             $ord->save();
         }
-        $this->getCart();
+        // $this->getCart();
     }
 
     public function getCart(){
@@ -851,24 +901,39 @@ class Checkout extends Component
             ->where('vendor_id', $this->vendor_id)
             ->where('order_id', $this->order_id)
             ->get();
-            // dd($cart,Auth::user()->id,$this->vendor_id,$this->order_id);
-
-            $add_id = $cart->first()->order_delivery_address_id;
-            if($add_id){
-                $add = OrderDeliveryAddress::find($add_id);
-                if($add){
-                    $this->terminal_id = $add->terminal_id;
-                    $this->street = $add->street;
-                    $this->local_area = $add->local_area;
-                    $this->suburb = $add->suburb;
-                    $this->city = $add->city;
-                    $this->postal_code = $add->postal_code; 
-                    $this->province = $add->province;
-                    $this->type = $add->type;
-                    $this->logitude = $add->logitude;
-                    $this->latitude = $add->latitude;
-
-                    $this->show_payment_section = true;
+        }
+        
+        foreach($cart AS $ord){
+            if($ord->order_delivery_address_id){
+                if($ord->shipping_method == "courier"){
+                    $add = OrderDeliveryAddress::find($ord->order_delivery_address_id);
+                    if($add){
+                        $this->show_payment_section = true;
+                        if($add->terminal_id){
+                            $this->drop_off_point = "locker";
+                            $lockers = $this->updatedDropOffPoint();
+                            $lk = $lockers->where('code', $add->terminal_id)->first();
+                            
+                            $this->terminal_province = $lk["detailed_address"]["province"];
+                            $this->locality = $lk['detailed_address']['locality'];
+                            $this->sublocality = $lk['detailed_address']['sublocality'];
+                            $this->terminal_id = $add->terminal_id;
+                        }
+                        else{
+                            $this->drop_off_point = "door";
+                            $this->street = $add->street;
+                            $this->local_area = $add->local_area;
+                            $this->suburb = $add->suburb;
+                            $this->city = $add->city;
+                            $this->postal_code = $add->postal_code;
+                            $this->province = $add->province;
+                            $this->type = $add->type;
+                            $this->longitude = $add->longitude;
+                            $this->latitude = $add->latitude;
+                        }
+                        $this->show_courier_fields = true;
+                        break;
+                    }
                 }
             }
         }
@@ -915,9 +980,11 @@ class Checkout extends Component
             $min_fee_amount = $min_fee_stn->value;
 
             if($ct->shipping_method == "courier"){
-                $tot += $ct->shipping_price;
-                $this->shipping_tot += $ct->shipping_price;
-                $this->cart_total += $ct->shipping_price; 
+                $total_shipping_price = $ct->shipping_price * $ct->quantity;
+
+                $tot += $total_shipping_price;
+                $this->shipping_tot += $total_shipping_price;
+                $this->cart_total += $total_shipping_price; 
             }
             
             if($ct->product->service_fee_payer == "buyer"){
@@ -966,6 +1033,7 @@ class Checkout extends Component
                 
                 "shipping_id" => $ct->shipping_id,
                 "shipping_price" => $ct->shipping_price,
+                "total_shipping_price" => $total_shipping_price,
                 "service_fee" => $ct->service_fee,
                 "product" => $ct->product,
                 "collection_free_shipping" => $ct->collection_free_shipping,
@@ -977,6 +1045,7 @@ class Checkout extends Component
                 "custom_dealer_details" => $ct->custom_dealer_details,
                 "dealer" => $dealer,
             ];
+            /*
             if($ct->shipping_method == "courier"){
                 $this->show_courier_fields = true;
                 $this->show_payment_section = false;
@@ -997,6 +1066,7 @@ class Checkout extends Component
                     }
                 }
             }
+            */
             $this->cart[] = $arr;
         }
     }

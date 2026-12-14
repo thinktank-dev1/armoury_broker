@@ -8,6 +8,20 @@
     </style>
     <div class="scroll-sidebar">
         <nav class="sidebar-nav">
+            @if(Auth::user()->role->name == "admin")
+            <div class="mt-5 mx-3 hide-menu">
+                @php
+                    $maintenance = \Illuminate\Support\Facades\DB::table('app_settings')->where('key', 'maintenance_mode')->value('value') === '1';
+                @endphp
+                <a href="{{ url('maintenance-mode') }}" class="btn btn-danger acc_support_btn">
+                    @if($maintenance)
+                        Bring Application Online
+                    @else
+                        Put Application Offline
+                    @endif
+                </a>
+            </div>
+            @endif
             <ul id="sidebarnav">
                 @if(Auth::user()->role->name == "user")
                 <li>
@@ -16,6 +30,7 @@
                     </div>
                 </li>
                 @endif
+
                 <li>
                     <a class="waves-effect waves-dark" href="{{ url('/') }}" aria-expanded="false">
                         <i class="icon-home"></i>

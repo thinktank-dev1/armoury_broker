@@ -142,8 +142,12 @@
                                 <div class="col-4 col-md-2">
                                     <img class="img-circle-sm img-fluid" src="{{ asset('storage/'.$product->vendor->avatar) }}">
                                 </div>
+                                @else
+                                <div class="col-4 col-md-2">
+                                    <img class="img-circle-sm img-fluid" src="{{ asset('img/no-image.webp') }}">
+                                </div>
                                 @endif
-                                <div class="@if($product->vendor->avatar) col-8 col-md-10 @else col-12 col-md-12 @endif mt-2">
+                                <div class="col-8 col-md-10 mt-2">
                                     <div class="">
                                         <b class="text-dark-blue">{{ $product->vendor->name }}</b>
                                     </div>
@@ -222,10 +226,10 @@
                     <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
                 </div>
                 <div class="modal-body">
-                    <b>Platform Fees</b><br />
-                    <p>Armoury Broker charges a platform fee to the buyer for facilitating transactions through our secure marketplace. This fee is calculated as the greater of R25 or 5% (five percent) of the transaction value (including item price and applicable payment gateway charges) and is payable by the buyer at the time of purchase unless the seller has chosen to split or absorb this fee.</p>
-                    <b>Delivery Fees</b>
-                    <p>Delivery Fees are Included in the total purchase price based on the selection(s) made by the seller during item listing and the buyer at the purchasing stage. The delivery fee is then refunded to the seller upon successful delivery (except for free delivery, collection, or dealer stocking)</p>
+                    <b>PLATFORM FEES</b><br />
+                    <p>Armoury Broker charges a platform fee to the buyer for facilitating transactions through our secure marketplace. This fee is calculated as the greater of R25 or 6.5% of the transaction value (including item price and any applicable courier charges) and is payable by the buyer at the time of purchase unless the seller has chosen to split or absorb this fee.</p>
+                    <b>DELIVERY FEES</b><br />
+                    <p>Delivery Fees are Included in the total purchase price based on the selection(s) made by the seller during item listing and the buyer at the purchasing stage.</p>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn btn-primary-outline" data-bs-dismiss="modal">Close</button>
@@ -233,9 +237,40 @@
             </div>
         </div>
     </div>
+    <div class="modal fade" tabindex="-1" id="login-alert-modal">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-blue">
+                    <h5 class="modal-title text-white">LOGIN / REGISTER</h5>
+                    <button type="button" class="btn-close text-white" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="mt-3">
+                        <p>Please login or register to proceed.</p>
+                    </div>
+                    <div class="row">
+                        <div class="col-md-6 d-grid">
+                            <a href="{{ url('auth/login') }}" class="btn btn-secondary">Login</a>
+                        </div>
+                        <div class="col-md-6 d-grid">
+                            <a href="{{ url('auth/register') }}" class="btn btn-secondary">Register</a>
+                        </div>
+                    </div>
+                </div>
+                {{--
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-primary-outline" data-bs-dismiss="modal">Close</button>
+                </div>
+                --}}
+            </div>
+        </div>
+    </div>
     @push('scripts')
     <script>
         document.addEventListener('livewire:initialized', () => {
+            @this.on('show-login-alert', () => {
+                $('#login-alert-modal').modal('show');
+            });
             @this.on('close-modal', () => {
                 $('.modal').modal('hide');
             });

@@ -16,7 +16,7 @@
                     <ul class="nav nav-tabs profile-tab settings-tabs flex-nowrap overflow-x-auto" role="tablist" wire:ignore.self style="white-space: nowrap;">
                         <li class="nav-item" wire:ignore> 
                             <a class="nav-link active" data-bs-toggle="tab" href="#armoury" role="tab" aria-selected="true">
-                                <i class="icons-Army-Key d-md-none"></i>
+                                <i class="icons-Shop d-md-none"></i>
                                 <span class="d-none d-md-block">My Armoury</span>
                             </a> 
                         </li>

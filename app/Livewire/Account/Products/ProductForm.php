@@ -640,7 +640,6 @@ class ProductForm extends Component
             "Good",
             "Fair",
             "Parts/Repair",
-            "Other",
         ];
         $this->sizes = [
             "XS",

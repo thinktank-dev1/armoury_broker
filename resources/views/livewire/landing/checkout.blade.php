@@ -101,7 +101,7 @@
                                                             @if($item['shipping_price'])
                                                             <li class="list-group-item d-flex">
                                                                 <small class="">Shipping Price</small>
-                                                                <span class="ms-auto"><b>R {{ number_format($item['shipping_price'], 2) }}</b></span>
+                                                                <span class="ms-auto"><b>R {{ number_format($item['total_shipping_price'], 2) }}</b></span>
                                                             </li>
                                                             @endif
                                                             @if($item['service_fee'])
@@ -375,7 +375,7 @@
                                 <div class="col-md-12 border-bottom">
                                     @php
                                     $disabled = false;
-                                    if(!Auth::user()->vendor->withdrawableBalance()){
+                                    if(Auth::user()->vendor->withdrawableBalance() <= 0){
                                         $disabled = true;
                                     }
                                     @endphp
@@ -630,7 +630,10 @@
     <script src="https://js.walletdoc.com/v1/walletdoc.js"></script>
     <script>
         document.addEventListener('livewire:initialized', () => {
-            
+            @this.on('show-validation-errors', (event) => {
+                let errors = event.errors;
+                $.notify(errors, "error");
+            });
             @this.on('wallet-process', (event) => {
                 var pub = event.pub
                 var id = event.id;

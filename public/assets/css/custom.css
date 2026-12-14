@@ -1108,3 +1108,10 @@ tr.text-no-stock td{
 .form-check-input[type=radio] {
     border: 0.5px solid #000;
 }
+
+@media only screen and (max-width: 767px) {
+    .page-title {
+    	font-size: 20px;
+        margin-bottom: 15px;
+    }
+}

@@ -10,6 +10,8 @@ use App\Http\Middleware\EnsureHasVendor;
 use App\Http\Controllers\ProcessPayment;
 use App\Http\Controllers\ProxyController;
 
+use App\Http\Controllers\AppSettings;
+
 use App\Livewire\Auth\Login;
 use App\Http\Controllers\SocialAuthController;
 use App\Livewire\Auth\Register;
@@ -165,6 +167,8 @@ Route::middleware(['auth', 'verified'])->group(function (){
         Route::get('admin/legal-docs', LegalDocs::class);
 
         Route::get('admin/faqs', Faqs::class);
+
+        Route::get('maintenance-mode', [AppSettings::class, 'maintenance_mode']);
     });
 });
 Route::get('/{url_name}', VendorDetail::class);
