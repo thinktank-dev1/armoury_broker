@@ -66,6 +66,10 @@ class ShareBlock extends Component
         }
     }
 
+    public function redirectToLogin($page){
+        return redirect()->guest(route($page));
+    }
+
     public function likeVendor(){
         $lk = VendorLike::where('user_id', Auth::user()->id)->where('vendor_id', $this->vendor->id)->first();
         if($lk){

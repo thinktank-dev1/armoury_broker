@@ -148,10 +148,10 @@
                     </div>
                     <div class="row">
                         <div class="col-md-6 d-grid">
-                            <a href="{{ url('auth/login') }}" class="btn btn-secondary">Login</a>
+                            <a href="#" class="btn btn-secondary" wire:click.prevent="redirectToLogin('login')">Login</a>
                         </div>
                         <div class="col-md-6 d-grid">
-                            <a href="{{ url('auth/register') }}" class="btn btn-secondary">Register</a>
+                            <a href="#" class="btn btn-secondary" wire:click.prevent="redirectToLogin('register')">Register</a>
                         </div>
                     </div>
                     @else

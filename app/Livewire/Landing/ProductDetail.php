@@ -111,6 +111,10 @@ class ProductDetail extends Component
         $this->min_offer = $cur_price - ((20/100) * $cur_price);
     }
 
+    public function redirectToLogin($page){
+        return redirect()->guest(route($page));
+    }
+
     public function changeQyty($type){
         if($type == "inc"){
             $this->quantity += 1;
