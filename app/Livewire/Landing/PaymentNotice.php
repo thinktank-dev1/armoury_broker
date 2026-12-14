@@ -16,7 +16,16 @@ class PaymentNotice extends Component
 {
     
     public function mount(){
-        //Artisan::call('app:track-tranactions');
+        $status = Request::input('status');
+        if($status == "failed"){
+            $ord = Order::where('uuid', Request::input('id'))->first();
+            if($ord){
+                foreach($ord->items AS $itm){
+                    $itm->order_id = null;
+                    $itm->save();
+                }
+            }
+        }
     }
 
     #[Layout('components.layouts.landing')]
