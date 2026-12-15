@@ -111,16 +111,16 @@
                             @endif
                             <div class="m-0 p-0">
                                 <a href="{{ url('shop?category='.$product->category->slug) }}">
-                                    <span class="badge badge-outine-dark-blue">{{ $product->category->category_name }}</span>
+                                    <span class="badge badge-outine-dark-blue mt-1">{{ $product->category->category_name }}</span>
                                 </a>
                                 @if($product->subCategory)
                                 <a href="{{ url('shop?sub-category='.$product->subCategory->slug) }}">
-                                    <span class="badge badge-outine-dark-blue">{{ $product->subCategory->sub_category_name }}</span>
+                                    <span class="badge badge-outine-dark-blue mt-1">{{ $product->subCategory->sub_category_name }}</span>
                                 </a>
                                 @endif
                                 @if($product->sub_sub)
                                 <a href="{{ url('shop?sub-sub-category='.$product->sub_sub->slug) }}">
-                                    <span class="badge badge-outine-dark-blue">{{ $product->sub_sub->sub_category_name }}</span>
+                                    <span class="badge badge-outine-dark-blue mt-1">{{ $product->sub_sub->sub_category_name }}</span>
                                 </a>
                                 @endif
                             </div>
