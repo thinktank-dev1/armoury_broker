@@ -93,7 +93,7 @@
                                 @if($availability)
                                 <div class="row mt-3">
                                     <div class="@if($product->allow_offers) col-md-6 @else col-md-12 @endif d-grid mb-2">
-                                        <a href="#" class="bnt btn-primary" wire:click.prevent="addToCart" wire:loading.remove>Buy</a>
+                                        <a href="#" class="btn btn-secondary" wire:click.prevent="addToCart" wire:loading.remove>Buy</a>
                                     </div>
                                     @if($product->allow_offers)
                                     <div class="col-md-6 d-grid mb-2">
