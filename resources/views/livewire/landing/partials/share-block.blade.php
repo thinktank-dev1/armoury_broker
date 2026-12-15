@@ -71,30 +71,30 @@
             <span>
                 <a href="#" data-bs-toggle="offcanvas" data-bs-target="#rightSidebar">
                     <span class="d-flex flex-column flex-md-row">
-                        <span class="order-2 order-md-1">
+                        <span class="d-none d-md-block order-2 order-md-1">
                         Share
                         </span> 
-                        <i class="icon-share order-1 order-md-2 ms-md-2 pt-md-1"></i>
+                        <i class="icon-share order-1 order-md-2 ms-md-2 pt-2 pt-md-1"></i>
                     </span>
                 </a>
             </span>
             <span>
                 <a href="#" wire:click.prevent="copyLink">
                     <span class="d-flex flex-column flex-md-row">
-                        <span class="order-2 order-md-1">
+                        <span class="d-none d-md-block order-2 order-md-1">
                         Copy link 
                         </span>
-                        <i class="icon-paper-clip order-1 order-md-2 ms-md-2 pt-md-1"></i>
+                        <i class="icon-paper-clip order-1 order-md-2 ms-md-2 pt-2 pt-md-1"></i>
                     </span>
                 </a>
             </span>
             <span>
                 <a href="#" data-bs-toggle="modal" data-bs-target="#message-modal">
                     <span class="d-flex flex-column flex-md-row">
-                        <span class="order-2 order-md-1">
+                        <span class="d-none d-md-block order-2 order-md-1">
                             Message seller 
                         </span>
-                        <i class="icon-envelope order-1 order-md-2 ms-md-2 pt-md-1"></i>
+                        <i class="icon-envelope order-1 order-md-2 ms-md-2 pt-2 pt-md-1"></i>
                     </span>
                 </a>
             </span>
