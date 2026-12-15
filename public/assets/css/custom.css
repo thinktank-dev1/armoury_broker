@@ -1059,6 +1059,17 @@ select.form-control {
 	text-decoration: underline;
 }
 
+.btn-drawer{
+	color: #FFF;
+	background-color: #0f1f24;
+	border-color: #0f1f24;
+	border-radius: 0px;
+}
+.btn-drawer:hover, .btn-drawer:active,.btn-drawer:focus{
+	background-color: #0f1f24 !important;
+	color: #FFF !important;
+}
+
 @media only screen and (max-width: 991px) {
 	body{
 		font-size: 12px;
