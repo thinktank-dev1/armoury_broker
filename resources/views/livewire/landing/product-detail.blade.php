@@ -124,7 +124,7 @@
                                 </a>
                                 @endif
                             </div>
-                            <div class="mt-1">
+                            <div class="mt-3">
                                 @if($product->condition)
                                 <span class="badge badge-outine-dark-blue">{{ $product->condition }}</span>
                                 @endif
