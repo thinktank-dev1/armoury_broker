@@ -2,10 +2,10 @@
     <style>
         @media (max-width: 767.98px) {
             .btn-primary, .btn-secondary, .btn-dark-blue, .btn-dark-blue-outline, .btn-primary-outline {
-                padding: 12px 15px !important;
-                font-size: 14px;
-                width: 80%;
-                margin-bottom: 5px;
+                padding: 5px 10px !important;
+                font-size: 12px;
+                width: 80% !important;
+                margin-bottom: 0px !important;
             }
         }
     </style>
