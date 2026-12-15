@@ -2,7 +2,7 @@
     <div class="section py-5" wire:ignore.self> 
         <div class="container">
             <div class="row">
-                <div class="col-lg-10 offset-lg-1">
+                <div class="col-12 col-lg-10 offset-lg-1">
                     @if($errors->any())
                     <div class="row">
                         <div class="col-md-12">
@@ -86,7 +86,7 @@
                         </div>
                         @endforeach
 
-                        <div class="col-md-12 d-md-none">
+                        <div class="col-md-12 d-md-none mx-0 px-0">
                             @foreach($cart_items_model AS $k=>$item_group)
                             <ul class="list-group">
                                 <li class="list-group-item active d-flex align-items-center" aria-current="true">

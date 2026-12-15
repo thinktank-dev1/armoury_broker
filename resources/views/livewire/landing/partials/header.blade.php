@@ -1,14 +1,4 @@
 <header class="header_wrap fixed-top header_with_topbar">
-    <style>
-        @media (max-width: 767.98px) {
-            .btn-primary, .btn-secondary, .btn-dark-blue, .btn-dark-blue-outline, .btn-primary-outline {
-                padding: 5px 10px !important;
-                font-size: 12px;
-                width: 80% !important;
-                margin-bottom: 0px !important;
-            }
-        }
-    </style>
     <div class="middle-header dark_skin header-top-section">
         <div class="container">
             <div class="nav_block">
