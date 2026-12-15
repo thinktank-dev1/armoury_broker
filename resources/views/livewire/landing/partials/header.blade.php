@@ -11,7 +11,7 @@
                     </div>
                     <div class="col-6 d-md-none text-end">
                         @if(Auth::guest())
-                        <a class="btn btn-primary-outline btn-sm px-2" href="{{ url('auth/login') }}">Login</a>
+                        <a class="btn btn-primary-outline btn-sm px-2" href="{{ url('auth/login') }}" style="width: 80% !important;">Login</a>
                         @else
                         <a href="{{ url('cart') }}" class="position-relative me-3">
                             <i class="ti-shopping-cart" style="font-size: 20px;"></i>
