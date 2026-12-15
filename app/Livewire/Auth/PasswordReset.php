@@ -18,6 +18,12 @@ class PasswordReset extends Component
     public $email, $password, $token;
 
     public function mount(){
+        if(!Auth::guest()){
+            Auth::logout();
+            request()->session()->invalidate();
+            request()->session()->regenerateToken();
+        }
+
         $this->email = Request::input('email');
         $this->token = Request::input('token');
     }
