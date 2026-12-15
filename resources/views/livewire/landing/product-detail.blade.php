@@ -109,7 +109,7 @@
                                     </div>
                                 </div>
                             @endif
-                            <div class="mt-3">
+                            <div class="m-0 p-0">
                                 <a href="{{ url('shop?category='.$product->category->slug) }}">
                                     <span class="badge badge-outine-dark-blue">{{ $product->category->category_name }}</span>
                                 </a>
@@ -124,13 +124,13 @@
                                 </a>
                                 @endif
                             </div>
-                            <div class="mt-3">
+                            <div class="m-0 p-0">
                                 @if($product->condition)
-                                <span class="badge badge-outine-dark-blue">{{ $product->condition }}</span>
+                                <span class="badge badge-outine-dark-blue mt-1">{{ $product->condition }}</span>
                                 @endif
                                 @if($product->brand)
                                 <a href="{{ url('shop?brand='.$product->brand->slug) }}">
-                                    <span class="badge badge-outine-dark-blue">Brand: {{ $product->brand->brand_name }}</span>
+                                    <span class="badge badge-outine-dark-blue mt-1">Brand: {{ $product->brand->brand_name }}</span>
                                 </a>
                                 @endif
                             </div>
